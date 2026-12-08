@@ -2,7 +2,6 @@
    MOVOGO Financial Hardship Form — movogo-hardship.js
    Host at: https://designcirque.github.io/assets/movogo-hardship.js
    Webflow embed: <div id="mvg-hardship"></div><script src="..." defer></script>
-   Uploadcare public key: meedjpgp
    Formspree: hardship form endpoint
    ============================================================ */
 
@@ -163,10 +162,16 @@
     </div>
   </div>
 
-  <div class="hf-field">
-    <label class="hf-lbl" for="hfEmail">Email address</label>
-    <input class="hf-input" type="email" id="hfEmail" placeholder="jane@example.com" autocomplete="email">
-    <div class="hf-error" id="hfEmailErr">Please enter a valid email address (e.g. jane@example.com).</div>
+  <div class="hf-row">
+    <div>
+      <label class="hf-lbl" for="hfEmail">Email address</label>
+      <input class="hf-input" type="email" id="hfEmail" placeholder="jane@example.com" autocomplete="email">
+      <div class="hf-error" id="hfEmailErr">Please enter a valid email address (e.g. jane@example.com).</div>
+    </div>
+    <div>
+      <label class="hf-lbl" for="hfLoanRef">Loan number or registration <span class="hf-optional">(optional)</span></label>
+      <input class="hf-input" type="text" id="hfLoanRef" placeholder="e.g. LN-12345 or ABC123">
+    </div>
   </div>
 
   <hr class="hf-divider">
@@ -325,7 +330,7 @@
         <div class="hf-money"><span class="hf-money-sign">$</span><input class="hf-input" type="number" id="hfMedical" placeholder="0.00" min="0" step="0.01"></div>
       </div>
       <div>
-        <label class="hf-lbl" for="hfPhone">Phone and internet</label>
+        <label class="hf-lbl" for="hfPhoneExp">Phone and internet</label>
         <div class="hf-money"><span class="hf-money-sign">$</span><input class="hf-input" type="number" id="hfPhoneExp" placeholder="0.00" min="0" step="0.01"></div>
       </div>
       <div>
@@ -519,6 +524,7 @@
       date_of_birth:    el('hfDob').value.trim(),
       contact_number:   el('hfPhone').value.trim(),
       email:            el('hfEmail').value.trim(),
+      loan_reference:   el('hfLoanRef').value.trim() || 'Not provided',
       reason_for_hardship:        el('hfReason').value.trim(),
       affordable_repayment:       '$' + el('hfAfford').value.trim() + ' per week',
       assistance_duration:        el('hfDuration').value,
@@ -533,7 +539,6 @@
       payload.income_employer         = v('hfEmployer') || '—';
       payload.income_benefits         = v('hfBenefits') ? '$'+v('hfBenefits') : '—';
       payload.income_child_support    = v('hfChildSupport') ? '$'+v('hfChildSupport') : '—';
-      payload.income_other            = v('hfOtherIncome') ? '$'+v('hfOtherIncome') : '—';
       payload.expense_rent            = v('hfRent') ? '$'+v('hfRent') : '—';
       payload.expense_utilities       = v('hfUtilities') ? '$'+v('hfUtilities') : '—';
       payload.expense_food            = v('hfFood') ? '$'+v('hfFood') : '—';
@@ -542,7 +547,6 @@
       payload.expense_medical         = v('hfMedical') ? '$'+v('hfMedical') : '—';
       payload.expense_phone           = v('hfPhoneExp') ? '$'+v('hfPhoneExp') : '—';
       payload.expense_childcare       = v('hfChildcare') ? '$'+v('hfChildcare') : '—';
-      payload.expense_other           = v('hfOtherExp') ? '$'+v('hfOtherExp') : '—';
       payload.asset_vehicle_value     = v('hfVehicleVal') ? '$'+v('hfVehicleVal') : '—';
       payload.asset_savings           = v('hfSavings') ? '$'+v('hfSavings') : '—';
       const debtors = collectDebtors();
